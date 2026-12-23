@@ -10,12 +10,16 @@ open Finset ModularRootSpacing
 
 open Polynomial
 
-theorem monic_interval {P : ℤ[X]} (mon : P.Monic) {m N : ℕ} {A : Finset ℤ}
-    (van : ∀ i ∈ A,(m:ℤ) ∣ P.eval i)
-    (diam : ∀ i ∈ A,∀ j ∈ A,(i-j).natAbs ≤ N)
-    (gap : N^P.natDegree < m) : A.card ≤ m.divisors.card^P.natDegree :=
-  short_interval (x:=id) (N:=N) mon.ne_zero rfl van (Set.injOn_id _) diam
-    (by simpa [mon.leadingCoeff] using gap)
+/-- Among more than τ(m)^d distinct roots of a monic polynomial,
+two differ by an integer whose d-th power is divisible by m. -/
+theorem monicPairDemo {P : ℤ[X]} (mon : P.Monic) {m : ℕ} {A : Finset ℤ}
+    (pos : m ≠ 0) (van : ∀ i ∈ A, (m : ℤ) ∣ P.eval i)
+    (many : m.divisors.card ^ P.natDegree < A.card) :
+    ∃ i ∈ A, ∃ j ∈ A, i ≠ j ∧ (m : ℤ) ∣ (i - j) ^ P.natDegree := by
+  obtain ⟨B, sub, more, spaced⟩ :=
+    extract (x := id) (N := 1) pos rfl van (by simpa using many)
+  obtain ⟨i, hi, j, hj, ne⟩ := one_lt_card.mp more
+  exact ⟨i, sub hi, j, sub hj, ne, by simpa [mon.leadingCoeff] using spaced i hi j hj⟩
 
 theorem quadratic_class {ι : Type} {x : ι → ℤ} {A : Finset ι}
     {P : ℤ[X]} {m n : ℕ} (pos : m ≠ 0) (quad : P.natDegree=2)

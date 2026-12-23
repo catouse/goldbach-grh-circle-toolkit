@@ -10,15 +10,22 @@ use induction on the degree. This gives a cover by at most the d-th
 power of the divisor count. Within each class the leading coefficient
 times the d-th power of every pairwise difference is divisible by m.
 
-For distinct integers in an interval of diameter N this also bounds the
-number of roots when m exceeds the absolute leading coefficient times
-N to the power d. The examples specialize to a monic polynomial and to
-a quadratic congruence with repeated indexed inputs.
+`extract` keeps the indices, so repeated values count separately. The
+examples use it to find a pair of distinct roots of a monic polynomial
+and a large class of indexed roots of a quadratic congruence.
+
+For counting distinct integer roots in an interval of width W, use
+[`PolynomialRootCoverKit`](../../lean/GoldbachCircleToolkit/PolynomialRootCoverKit.lean)
+(#679). When `d > 0` and `|lc| W^d < m`, its
+`PolynomialRootCover.short_interval` gives the sharper bound
+`d^ω(m) ≤ τ(m)^d`, where ω counts distinct prime factors and τ counts
+positive divisors.
 
 ## Provenance and checks
 
 No external proof code was adapted. Generated with OpenAI GPT-6 in
-Codex 0.179.0-alpha.5.1. The contributor authorized submission.
+Codex 0.179.0-alpha.5.1 and revised with the same model in
+Codex 0.180.0-alpha.5. The contributor authorized submission.
 Compilation and axiom checks are automated on Lean 4.36.0. Only
 `propext`, `Classical.choice` and `Quot.sound` are allowed.
 No manual proof review is claimed.

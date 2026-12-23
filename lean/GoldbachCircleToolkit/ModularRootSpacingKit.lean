@@ -9,6 +9,8 @@ For a polynomial of degree d, cover the roots of a congruence by at most
 the d-th power of the divisor count of the modulus. On each piece the
 leading coefficient times every d-th power of a difference vanishes
 modulo the original modulus. The input may repeat indexed values.
+For counting distinct roots of a nonconstant polynomial in a short
+interval, see `PolynomialRootCover.short_interval`.
 
 Original Lean formalization by catouse with OpenAI Codex, Apache-2.0.
 -/
@@ -121,23 +123,5 @@ theorem extract (pos : m ≠ 0) (deg : P.natDegree=d) (van : ∀ i ∈ A,(m:ℤ)
         exact ne ((part B hb).2 i hi j hj)
     _ = U.card*N := by rw [sum_const,smul_eq_mul]
     _ ≤ _ := Nat.mul_le_mul_right _ size
-
-/-- When the diameter is too small to admit a nonzero multiple, every
-piece has at most one member. No monicity or squarefreeness is required. -/
-theorem short_interval (nz : P ≠ 0) (deg : P.natDegree=d)
-    (van : ∀ i ∈ A,(m:ℤ) ∣ P.eval (x i)) (inj : Set.InjOn x A)
-    (diam : ∀ i ∈ A,∀ j ∈ A,(x i-x j).natAbs ≤ N)
-    (gap : P.leadingCoeff.natAbs*N^d < m) :
-    A.card ≤ m.divisors.card^d := by
-  by_contra! rich
-  have pos := (Nat.zero_le _).trans_lt gap
-  obtain ⟨B,sub,more,spaced⟩ := extract (N:=1) pos.ne' deg van (by simpa using rich)
-  obtain ⟨i,hi,j,hj,ne⟩ := one_lt_card.mp more
-  have neq : x i-x j ≠ 0 := sub_ne_zero.mpr (fun h => ne (inj (sub hi) (sub hj) h))
-  have low := Nat.le_of_dvd (Int.natAbs_pos.mpr (mul_ne_zero
-    (leadingCoeff_ne_zero.mpr nz) (pow_ne_zero d neq))) (Int.natCast_dvd.mp (spaced i hi j hj))
-  rw [Int.natAbs_mul,Int.natAbs_pow] at low
-  exact (not_le_of_gt gap) (low.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left
-    (diam i (sub hi) j (sub hj)) _)))
 
 end GoldbachCircleToolkit.ModularRootSpacing
