@@ -1,0 +1,25 @@
+{
+  "id": "FiniteEdgeGramKit",
+  "kind": "lean",
+  "stage": "combinatorics",
+  "summary": "带符号边权的有限图 Gram 上界。把半正定二次型按向量坐标求和，得到二分图与模 13 的 Paley 图上界，含整数自相关证书。",
+  "path": "lean/GoldbachCircleToolkit/FiniteEdgeGramKit.lean",
+  "import": "GoldbachCircleToolkit.FiniteEdgeGramKit",
+  "imports": [
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.ZMod.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "symbols": [
+    "GoldbachCircleToolkit.FiniteEdgeGramKit.of_vectors",
+    "GoldbachCircleToolkit.FiniteEdgeGramKit.two_cells",
+    "GoldbachCircleToolkit.FiniteEdgeGramKit.score",
+    "GoldbachCircleToolkit.FiniteEdgeGramKit.correlation",
+    "GoldbachCircleToolkit.FiniteEdgeGramKit.quadratic_edges_thirteen"
+  ],
+  "references": [
+    "lean/Examples/FiniteEdgeGramKitDemo.lean",
+    "docs/attribution.d/FiniteEdgeGramKit.md"
+  ]
+}
